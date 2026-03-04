@@ -33,12 +33,30 @@ def print_temperature(temp_celsius: float, temp_fahrenheit: float):
           " degrees Fahrenheit.")
 
 
+def input_float():
+    """Gathers user input and ensures the values is a type of float
+
+    Returns:
+        Float: Input float value
+    """
+    correct_type: bool = False
+    returned_float: float = 0
+    while not correct_type:
+        input_value: str = input("Enter temperature in Celsius: ")
+        if input_value.replace('.','',1).isdigit():
+            returned_float: float = float(input_value)
+            correct_type = True
+        else:
+            print("Enter a numeric value")
+    return returned_float
+
+
 def convert_temp():
     """Orchestrates the functions of the model to convert the temperature from
     Celsious to Fahrenheit
     """
     
-    temp_celsius: float = float(input("Enter temperature in Celsius: "))
+    temp_celsius: float = input_float()    
     temp_fahrenheit: float = generate_temp_fahrenheit(temp_celsius)
     print_temperature(temp_celsius, temp_fahrenheit)
 
