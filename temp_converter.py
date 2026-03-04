@@ -15,5 +15,5 @@ def convert_temp():
     temp_fahrenheit: float = generate_temp_fahrenheit(temp_celsius)
     print_temperature(temp_celsius, temp_fahrenheit)
 
-
-convert_temp()
+if __name__ == "__main__":
+    convert_temp()
