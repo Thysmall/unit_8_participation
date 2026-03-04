@@ -2,8 +2,12 @@
 # rewrite to use functions 
 
 
-temp_celsius = float(input("Enter temperature in Celsius: "))
-temp_fahrenheit = (temp_celsius * 9/5) + 32
+def generate_temps():
+    temp_celsius = float(input("Enter temperature in Celsius: "))
+    temp_fahrenheit = (temp_celsius * 9/5) + 32
+    return temp_celsius,temp_fahrenheit
+
+temp_celsius, temp_fahrenheit = generate_temps()
 
 
 def print_temperature(temp_celsius, temp_fahrenheit):
